@@ -37,7 +37,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.12.7 /uv /uvx /usr/local/bin/
 # - `libreadline8t64`, `libncursesw6`, and `libtinfo6` are required by `nnn`
 # - `libglib2.0-0` (or `libglib2.0-0t64`) is a common requirement by OpenCV
 # - `openjdk-21-jre-headless` is used by the LanguageTool server
-# - `bubblewrap` is required by Codex
+# - `bubblewrap` is required by Codex, `poppler-utils` are also used by AI
 # - `xclip` is required by Neovim
 RUN apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install \
@@ -50,7 +50,8 @@ RUN apt-get update && \
         freeglut3-dev mesa-common-dev mesa-utils xvfb \
         libxft2 libxrender1 libxext6 libxcursor1 libxinerama1 \
         libglib2.0-0 libreadline8t64 libncursesw6 libtinfo6 \
-        bash-completion man-db bubblewrap tmux lsd bat fzf ripgrep fd-find \
+        bash-completion man-db bubblewrap poppler-utils \
+        tmux lsd bat fzf ripgrep fd-find \
         openjdk-21-jre-headless xclip && \
     rm -rf /var/lib/apt/lists/*
 
